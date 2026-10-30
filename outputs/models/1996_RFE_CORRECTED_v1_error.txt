@@ -1,0 +1,10 @@
+Error on both predictions in MeV BEFORE CORRECTIONS
+mean absolute error 1.3957202233223551
+mean squared error 58.63371903463478
+r^2 coefficient of determination 0.4316775830764114
+
+Error on both predictions in MeV AFTER CORRECTIONS
+mean absolute error 1.7635368868156898
+mean squared error 91.94342664035928
+r^2 coefficient of determination -0.08570722503050687
+

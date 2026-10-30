@@ -1,6 +1,6 @@
 import sys
 import os
-module_path = os.path.abspath(os.path.join('..'))
+module_path = os.path.abspath(os.path.join('../..'))
 if module_path not in sys.path:
     sys.path.append(module_path)
 
@@ -31,8 +31,8 @@ custom_cmap = LinearSegmentedColormap.from_list('custom_cmap', [
     (1, 'red'),
 ], N=256)
 
-# solar_data = pd.read_parquet('/home/chuang/Projects/ephin-predict/datasets/test_predictions_1996_v1/test_predictions_1996_v1.parquet')
-solar_data = pd.read_parquet('/home/chuang/Projects/ephin-predict/datasets/test_predictions_1996_v1/test_predictions_1996_v1_center.parquet')
+solar_data = pd.read_parquet('/datasets/test_predictions_1996_v1/test_predictions_1996_v1.parquet')
+# solar_data = pd.read_parquet('/home/chuang/Projects/ephin-predict/datasets/test_predictions_1996_v1/test_predictions_1996_v1_center.parquet')
 
 
 solar_data['A'] = np.expm1(solar_data['log1p_delta_A'])
@@ -82,5 +82,5 @@ fig.colorbar(density2, ax=ax2, label='points per pixel')
 fig.suptitle("Actual Compared to Predicted Total Energy Loss (Center Segment Only)")
 
 # plt.savefig('/home/chuang/Projects/ephin-predict/outputs/graphs/random_forest_v1_sim_vs_realpng')
-plt.savefig('/home/chuang/Projects/ephin-predict/outputs/graphs/random_forest_v1_sim_vs_real_center.png')
+plt.savefig('/outputs/graphs/random_forest_v1_sim_vs_real_center.png')
 plt.close(fig)

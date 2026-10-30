@@ -1,12 +1,7 @@
+import file_io as fio
+import dask.dataframe as dd
 import numpy as np
 import pandas as pd
-import dask.dataframe as dd
-from dask_ml.model_selection import train_test_split
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, mean_absolute_percentage_error, r2_score
-from skops.io import dump, load
-
-from src import file_io as fio
 from src import calc
 
 # match the most closest (backwards) sci row to phx row to apply ephin state to phx data for ml analysis
@@ -51,20 +46,18 @@ for year in range(1995, 1997):
 joined_df = dd.concat(dataframes)
 
 # calculate derived stats
-joined_df['delta_A'] = joined_df.apply(calc.calc_layer_loss, axis=1, sensor='a')
-joined_df['delta_B'] = joined_df.apply(calc.calc_layer_loss, axis=1, sensor='b')
-joined_df['delta_C'] = joined_df.apply(calc.calc_layer_loss, axis=1, sensor='c')
+joined_df['delta_A'] = joined_df.apply(calc.calc_de_dx, axis=1)
+joined_df['delta_ABC'] = joined_df.apply(calc.calc_total_energy, axis=1, to_d=False, to_e=False)
 joined_df['delta_D'] = joined_df.apply(calc.calc_layer_loss, axis=1, sensor='d')
 joined_df['delta_E'] = joined_df.apply(calc.calc_layer_loss, axis=1, sensor='e')
 
 # drop any rows with bad data on these columns
-delta_labels = ['delta_A', 'delta_B', 'delta_C', 'delta_D', 'delta_E']
+delta_labels = ['delta_A', 'delta_ABC', 'delta_D', 'delta_E']
 joined_df = joined_df.dropna(how='any', subset=delta_labels)
 
 # logarithms of above for some regression methods
 joined_df['log1p_delta_A']  = np.log1p(joined_df['delta_A'])
-joined_df['log1p_delta_B']  = np.log1p(joined_df['delta_B'])
-joined_df['log1p_delta_C']  = np.log1p(joined_df['delta_C'])
+joined_df['log1p_delta_ABC']  = np.log1p(joined_df['delta_ABC'])
 joined_df['log1p_delta_D']  = np.log1p(joined_df['delta_D'])
 joined_df['log1p_delta_E']  = np.log1p(joined_df['delta_E'])
 
@@ -74,4 +67,4 @@ joined_df['angle_class'] = joined_df.apply(calc.incidence_angle_class, axis=1)
 # defrag
 joined_df = joined_df.repartition(partition_size='200MB')
 
-dd.to_parquet(joined_df, '../../datasets/ephin_1995_1996_v1/', overwrite=True)
+dd.to_parquet(joined_df, '../../../datasets/ephin_1995_1996/', overwrite=True)
