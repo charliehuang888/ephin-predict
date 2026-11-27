@@ -31,7 +31,7 @@ custom_cmap = LinearSegmentedColormap.from_list('custom_cmap', [
     (1, 'red'),
 ], N=256)
 
-solar_data = dd.read_parquet('/datasets/test_predictions_1996_v1/test_predictions_1996_v1.parquet')
+solar_data = dd.read_parquet('/datasets/test_predictions_1996_v2/test_predictions_1996_v2.parquet')
 # solar_data = pd.read_parquet('/home/chuang/Projects/ephin-predict/datasets/test_predictions_1996_v1/test_predictions_1996_v1_center.parquet')
 
 solar_data['A'] = np.expm1(solar_data['log1p_delta_A'])
@@ -104,7 +104,7 @@ mae_cor = mean_absolute_error(y_test, y_pred_corrected)
 mse_cor = mean_squared_error(y_test,  y_pred_corrected)
 r2_cor = r2_score(y_test, y_pred_corrected)
 
-with open('../../../outputs/models/1996_RFE_CORRECTED_v1_error.txt', 'w') as f:
+with open('../../../outputs/models/1996_RFE_CORRECTED_v2_error.txt', 'w') as f:
     f.write('Error on both predictions in MeV BEFORE CORRECTIONS\n')
     f.write(f'mean absolute error {mae}\n')
     f.write(f'mean squared error {mse}\n')
@@ -161,5 +161,5 @@ ax3.plot(line_x, -line_x + 0.7, color='red', linestyle='--', linewidth=2, label=
 fig.suptitle("Actual, Predicted, and Corrected Predicted energy loss")
 
 # plt.savefig('/home/chuang/Projects/ephin-predict/outputs/graphs/random_forest_v1_sim_vs_realpng')
-plt.savefig('/outputs/graphs/random_forest_v1_real_predicted_corrected.png')
+plt.savefig('/outputs/graphs/random_forest_v2_real_predicted_corrected.png')
 plt.close(fig)

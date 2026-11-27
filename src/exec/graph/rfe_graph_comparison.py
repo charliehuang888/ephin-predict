@@ -21,18 +21,8 @@ from astropy.visualization import LogStretch
 from astropy.visualization.mpl_normalize import ImageNormalize
 norm = ImageNormalize(vmin=0., vmax=1000, stretch=LogStretch())
 
-custom_cmap = LinearSegmentedColormap.from_list('custom_cmap', [
-    (0, 'white'),
-    (1e-20, 'indigo'),
-    (0.2, 'navy'),
-    (0.4, 'springgreen'),
-    (0.6, 'yellow'),
-    (0.8, 'orange'),
-    (1, 'red'),
-], N=256)
-
-solar_data = pd.read_parquet('/datasets/test_predictions_1996_v1/test_predictions_1996_v1.parquet')
-# solar_data = pd.read_parquet('/home/chuang/Projects/ephin-predict/datasets/test_predictions_1996_v1/test_predictions_1996_v1_center.parquet')
+solar_data = pd.read_parquet('/home/chuang/Projects/ephin-predict/datasets/test_predictions_1996_v2/test_predictions_1996_v2.parquet')
+# solar_data = pd.read_parquet('/home/chuang/Projects/ephin-predict/datasets/test_predictions_1996_v2/test_predictions_1996_v2_center.parquet')
 
 
 solar_data['A'] = np.expm1(solar_data['log1p_delta_A'])
@@ -65,7 +55,7 @@ ax1.set_xlim(10**-1,10**2.5)
 ax1.set_ylim(10**-2,10**1.5)
 ax1.set_title('REAL Total Energy Loss vs Loss in A')
 # try a log normed density map
-density1 = ax1.scatter_density(total_energy, solar_data['A'], norm=norm, cmap=custom_cmap)
+density1 = ax1.scatter_density(total_energy, solar_data['A'], norm=norm, cmap='magma')
 fig.colorbar(density1, ax=ax1, label='points per pixel')
 
 ax2 = fig.add_subplot(2, 1, 2, projection='scatter_density')
@@ -76,11 +66,11 @@ ax2.set_yscale("log")
 ax2.set_xlim(10**-1,10**2.5)
 ax2.set_ylim(10**-2,10**1.5)
 ax2.set_title('Predicted Total Energy Loss vs Loss in A')
-density2 = ax2.scatter_density(total_energy_pred, solar_data['A'], norm=norm, cmap=custom_cmap)
+density2 = ax2.scatter_density(total_energy_pred, solar_data['A'], norm=norm, cmap='magma')
 fig.colorbar(density2, ax=ax2, label='points per pixel')
 
-fig.suptitle("Actual Compared to Predicted Total Energy Loss (Center Segment Only)")
+fig.suptitle("Actual Compared to Predicted Total Energy Loss")
 
-# plt.savefig('/home/chuang/Projects/ephin-predict/outputs/graphs/random_forest_v1_sim_vs_realpng')
-plt.savefig('/outputs/graphs/random_forest_v1_sim_vs_real_center.png')
+plt.savefig('/home/chuang/Projects/ephin-predict/outputs/graphs/random_forest_v2_sim_vs_real.png')
+# plt.savefig('/outputs/graphs/random_forest_v2_sim_vs_real_center.png')
 plt.close(fig)

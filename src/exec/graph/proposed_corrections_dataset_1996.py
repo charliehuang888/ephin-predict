@@ -29,7 +29,7 @@ custom_cmap = LinearSegmentedColormap.from_list('custom_cmap', [
     (1, 'red'),
 ], N=256)
 
-solar_data = dd.read_parquet('/home/chuang/Projects/ephin-predict/datasets/ephin_1995_1996_v1/')
+solar_data = dd.read_parquet('/home/chuang/Projects/ephin-predict/datasets/ephin_1995_1996_v2/')
 
 solar_data['A'] = np.expm1(solar_data['log1p_delta_A'])
 solar_data['B'] = np.expm1(solar_data['log1p_delta_B'])
@@ -55,14 +55,17 @@ fig.set_figwidth(12.8)
 ax1 = fig.add_subplot(1, 1, 1, projection='scatter_density')
 ax1.set_xlabel("REAL log total energy loss")
 ax1.set_ylabel("log loss in A")
-ax1.set_xlim(-1,2.6)
-ax1.set_ylim(-2,1.6)
 ax1.set_title('REAL energy loss')
 # try a log normed density map
 density1 = ax1.scatter_density(log_total, log_a, norm=norm, cmap='magma')
 line_x = np.array([-1, 2.6])
 ax1.plot(line_x, -0.86 * line_x, color='magenta', linewidth=2, label='correction threshold - proton')
 ax1.plot(line_x, -0.86 * line_x + 1.3, color='magenta', linestyle='--', linewidth=2, label='correction threshold - helium')
+ax1.plot([0.45, 0.65], [0.5, 0.791], color='magenta', linewidth=2)
+ax1.plot([0.45, 1.75], [0.5, -0.618], color='magenta', linewidth=2)
+
+ax1.plot([1.05, 1.2], [1.15, 1.3244], color='magenta', linewidth=2)
+ax1.plot([1.05, 2.35], [1.15, 0.032], color='magenta', linewidth=2)
 
 ax1.vlines(0.85, -0.5, 1, color='white', linestyle='--', linewidth=2, label='inflection point - proton C')
 ax1.vlines(1.25, -0.75, 0.75, color='white', linestyle='--', linewidth=2, label='inflection point - proton D')
@@ -72,6 +75,9 @@ ax1.vlines(1.45, 0.5, 1.5, color='springgreen', linestyle='--', linewidth=2, lab
 ax1.vlines(1.95, -0.25, 1.25, color='springgreen', linestyle='--', linewidth=2, label='inflection point - he D')
 ax1.vlines(2.15, -0.5, 1, color='springgreen', linestyle='--', linewidth=2, label='inflection point - he E')
 
+ax1.set_xlim(-1,2.6)
+ax1.set_ylim(-2,1.6)
+
 
 fig.colorbar(density1, ax=ax1, label='points per pixel')
 fig.legend(loc="upper left")
@@ -79,5 +85,5 @@ fig.legend(loc="upper left")
 fig.suptitle("1995-1996 data with proposed thresholds for correction")
 
 # plt.savefig('/home/chuang/Projects/ephin-predict/outputs/graphs/random_forest_v1_sim_vs_realpng')
-plt.savefig('/home/chuang/Projects/ephin-predict/outputs/graphs/data_1995_1996_proposed_corrections.png')
+plt.savefig('/home/chuang/Projects/ephin-predict/outputs/graphs/data_1995_1996_proposed_corrections_v2.png')
 plt.close(fig)
